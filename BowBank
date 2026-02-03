@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOW BANK - Банк Бантиков</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --pink: #FFB6C1;
+            --gold: #FFD700;
+            --cream: #FFF8F0;
+            --mint: #98FF98;
+            --text: #333333;
+        }
+        
+        body {
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Шапка */
+        header {
+            background: white;
+            padding: 20px 5%;
+            box-shadow: 0 3px 10px rgba(255, 182, 193, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--pink);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: rotate(180deg);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--pink);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--pink);
+            color: var(--pink);
+        }
+        
+        .btn-primary {
+            background: var(--pink);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.4);
+        }
+        
+        /* Герой-блок */
+        .hero {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--pink);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text);
+        }
+        
+        .hero-big-btn {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            background: var(--gold);
+            color: var(--text);
+            border-radius: 35px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Анимация бантиков */
+        .bow {
+            position: absolute;
+            width: 30px;
+            height: 15px;
+            background: var(--pink);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            opacity: 0.5;
+            z-index: -1;
+        }
+        
+        /* Услуги */
+        .services {
+            padding: 80px 5%;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--pink);
+            margin-bottom: 50px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--pink);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        /* Футер */
+        footer {
+            background: var(--pink);
+            color: white;
+            padding: 50px 5% 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+        
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <div class="logo-text">BOW BANK</div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#tariffs">Тарифы</a></li>
+                <li><a href="#offices">Отделения</a></li>
+                <li><a href="#about">О банке</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-buttons">
+            <button class="btn btn-outline">Войти</button>
+            <button class="btn btn-primary">Открыть счёт</button>
+        </div>
+    </header>
+
+    <!-- Герой-блок -->
+    <section class="hero">
+        <h1>Ваши финансы — в красивых узелках!</h1>
+        <p>Первый в мире банк, где валюта — бантики, а проценты измеряются в улыбках. Каждый новый клиент получает 100 000 Бантиков на счёт!</p>
+        <button class="hero-big-btn">
+            🎀 Получить стартовые бантики
+        </button>
+        
+        <!-- Анимированные бантики на фоне -->
+        <div class="bow" style="top: 10%; left: 5%;"></div>
+        <div class="bow" style="top: 20%; right: 10%;"></div>
+        <div class="bow" style="bottom: 30%; left: 15%;"></div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="services" id="services">
+        <h2 class="section-title">Наши бантиковые услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎀</div>
+                <h3>Бантик-Счёт</h3>
+                <p>Накопительный счёт под 5.5% в бантиках. Ваши сбережения растут, как бантик на подарке!</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Бантик-Карта</h3>
+                <p>Платите бантиками по всему миру. Дизайн карты — уникальный бантик с вашим именем.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🏠</div>
+                <h3>Бантик-Кредит</h3>
+                <p>Мечтайте сейчас! Кредит на что угодно — от чашки кофе до путешествия к облакам.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Бантик-Инвестиции</h3>
+                <p>Ваши бантики работают на вас. Инвестируйте в радость, счастье и хорошее настроение!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer id="contacts">
+        <div class="footer-content">
+            <div>
+                <h3>BOW BANK</h3>
+                <p>Банк Бантиков — финансовая система будущего, где главная валюта — ваше хорошее настроение.</p>
+            </div>
+            
+            <div>
+                <h3>Контакты</h3>
+                <p>📞 8-800-БАНТИКИ</p>
+                <p>✉️ info@bowbank.ru</p>
+                <p>📍 Улица Радости, д. 7, Город Счастья</p>
+            </div>
+            
+            <div>
+                <h3>Скачать приложение</h3>
+                <p>«Бантик-Онлайн» доступно в AppStore и Google Play</p>
+                <button class="btn" style="background: white; color: var(--pink); margin-top: 10px;">Скачать</button>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 BOW BANK. Бантики не являются денежным средством, а представляют собой условные единицы радости.</p>
+            <p>Лицензия Банка Радости № БАНТ-0001 от 01.01.2023</p>
+        </div>
+    </footer>
+
+    <!-- Простая анимация бантиков -->
+    <script>
+        // Создаём летающие бантики
+        function createFlyingBows() {
+            const colors = ['#FFB6C1', '#FFD700', '#98FF98', '#E6E6FA'];
+            for(let i = 0; i < 15; i++) {
+                const bow = document.createElement('div');
+                bow.className = 'bow';
+                bow.style.left = Math.random() * 100 + '%';
+                bow.style.top = Math.random() * 100 + '%';
+                bow.style.width = (Math.random() * 20 + 10) + 'px';
+                bow.style.height = (Math.random() * 10 + 5) + 'px';
+                bow.style.background = colors[Math.floor(Math.random() * colors.length)];
+                bow.style.opacity = Math.random() * 0.5 + 0.2;
+                document.querySelector('.hero').appendChild(bow);
+            }
+        }
+        
+        // Анимация плавающих бантиков
+        function animateBows() {
+            const bows = document.querySelectorAll('.bow');
+            bows.forEach(bow => {
+                let x = parseFloat(bow.style.left);
+                let y = parseFloat(bow.style.top);
+                let dx = (Math.random() - 0.5) * 0.2;
+                let dy = (Math.random() - 0.5) * 0.2;
+                
+                setInterval(() => {
+                    x += dx;
+                    y += dy;
+                    
+                    if(x < 0 || x > 100) dx *= -1;
+                    if(y < 0 || y > 100) dy *= -1;
+                    
+                    bow.style.left = x + '%';
+                    bow.style.top = y + '%';
+                }, 100);
+            });
+        }
+        
+        // Запуск при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            createFlyingBows();
+            animateBows();
+            
+            // Обработка кнопок
+            document.querySelector('.btn-primary').addEventListener('click', () => {
+                alert('🎉 Поздравляем! Вы открыли счёт в Банке Бантиков! На ваш счёт зачислено 100 000 БТ!');
+            });
+            
+            document.querySelector('.hero-big-btn').addEventListener('click', () => {
+                alert('✨ Вам начислено 100 000 стартовых Бантиков! Теперь вы можете оплачивать ими радость по всему миру!');
+            });
+        });
+    </script>
+</body>
+</html>
